@@ -12,7 +12,7 @@ const pick=(a,i)=>a[((i%a.length)+a.length)%a.length];
 const item=(name,g)=>({name,g});
 const methods=['清蒸','香煎','快炒','燉煮','氣炸鍋','微波爐'];
 const availableMethods=()=>methods.filter(m=>m==='氣炸鍋'?S.airfryer!==false:m==='微波爐'?S.microwave!==false:true);
-const methodFor=(n,food)=>{const a=availableMethods().filter(m=>m!=='微波爐'||food==='板豆腐');return a[n%a.length]};
+const methodFor=(n,food)=>{const a=availableMethods().filter(m=>(m!=='微波爐'||food==='板豆腐')&&(m!=='氣炸鍋'||food!=='雞蛋'));return a[n%a.length]};
 function cookingGuide(r){if(r.method==='氣炸鍋')return '食材單層排列，薄刷油，約180°C開始烹調，中途翻面；依厚度及機型調整，確認中心熟度。';if(r.method==='微波爐')return '板豆腐切塊放入微波專用容器，加少量水，鬆蓋，以短時間分段加熱至均勻熱透；勿使用金屬或密封容器。';return r.method==='清蒸'?'切塊後蒸至熟透':r.method==='燉煮'?'加水與蔬菜燉至熟透':r.method==='快炒'?'切薄片，少油炒至熟透':'少油煎至中心熟透'}
 const recipes=F.filter(f=>f.category==='蛋白質').flatMap(f=>methods.filter(m=>m==='微波爐'?f.name==='板豆腐':m==='氣炸鍋'?f.name!=='雞蛋':true).map(m=>({name:m+f.name,protein:f.name,method:m})));
 function meal(i,slot){let n=i+S.week*3+S.month;let a=[];
